@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DataSage RAG Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-label="DataSage RAG Assistant">
+        <aside class="panel">
+          <div>
+            <p class="eyebrow">DataSage</p>
+            <h1>RAG Assistant</h1>
+          </div>
+
+          <form id="upload-form" class="upload">
+            <label for="files">Knowledge files</label>
+            <input id="files" name="files" type="file" accept=".pdf,.csv,.txt,.md" multiple />
+            <button type="submit">Ingest files</button>
+          </form>
+
+          <div>
+            <h2>Indexed documents</h2>
+            <ul id="documents" class="documents"></ul>
+          </div>
+        </aside>
+
+        <section class="chat">
+          <div id="messages" class="messages">
+            <article class="message assistant">
+              Upload PDF or CSV files, then ask a question grounded in that data.
+            </article>
+          </div>
+
+          <form id="query-form" class="composer">
+            <input
+              id="question"
+              name="question"
+              type="text"
+              placeholder="Ask about your ingested documents..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Ask</button>
+          </form>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
